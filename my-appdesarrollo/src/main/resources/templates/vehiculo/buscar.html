@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar Vehículo</title>
+</head>
+<body>
+<h1>Buscar Vehículo por Placa</h1>
+
+<form th:action="@{/vehiculos/buscar}" th:object="${vehiculo}" method="post">
+    <label>Placa:</label>
+    <input type="text" th:field="*{placa}" required />
+    <button type="submit">Buscar</button>
+</form>
+
+<div th:if="${resultado != null}">
+    <h2>Resultado encontrado:</h2>
+    <p>ID: <span th:text="${resultado.id}"></span></p>
+    <p>Placa: <span th:text="${resultado.placa}"></span></p>
+    <p>Conductor: <span th:text="${resultado.conductor}"></span></p>
+</div>
+
+<div th:if="${noEncontrado != null}">
+    <p th:text="${noEncontrado}"></p>
+</div>
+
+</body>
+</html>
